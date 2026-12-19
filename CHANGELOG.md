@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.9.2](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.1...2.9.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** automatically prepare Playwright browsers ([bdb1699](https://github.com/MLBRGN/laravel-medialibrary-extensions/commit/bdb1699f23d2d91682fa4711dfe73a1d0c4af510))
+* fixed github workflow composer script names ([355d390](https://github.com/MLBRGN/laravel-medialibrary-extensions/commit/355d3905e2f08abbedcfa8875cc01d0aeeb0773f))
+
 ## [2.9.1](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.0...2.9.1) (2026-11-18)
 
 
