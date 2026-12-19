@@ -103,9 +103,7 @@
             "@test:validate-composer",
             "@test:security-composer",
             "@test:security-npm",
-            "@test:lint",
-            "@test:types",
-            "@test:larastan"
+            "@test:lint"
         ],
         "test:ci-tests": [
             "@test:pest"

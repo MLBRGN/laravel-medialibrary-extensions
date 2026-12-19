@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Mlbrgn\MediaLibraryExtensions\Tests\Feature\Services;
 
 use Illuminate\Support\Facades\Storage;
+use Mlbrgn\MediaLibraryExtensions\Services\MediaReplacement;
 use Mlbrgn\MediaLibraryExtensions\Services\OriginalMediaService;
+use Mlbrgn\MediaLibraryExtensions\Tests\Models\Blog;
 
 it('archives media from one disk to another using storage abstraction', function () {
     // Arrange: Configure and fake disks
@@ -68,8 +70,8 @@ it('replaces media on a specific disk using storage abstraction', function () {
     app(OriginalMediaService::class)->archiveOriginalMedia($mediaA);
 
     // Act: Replace with existing media (triggering addMediaFromDisk)
-    /** @var \Mlbrgn\MediaLibraryExtensions\Services\MediaReplacement $service */
-    $service = app(\Mlbrgn\MediaLibraryExtensions\Services\MediaReplacement::class);
+    /** @var MediaReplacement $service */
+    $service = app(MediaReplacement::class);
     $mediaB = $service->replaceMedium($mediaA); // replace with itself (common for re-processing)
 
     // Assert: New media created on same disk
@@ -98,7 +100,7 @@ it('retrieves image info from a non-local disk using storage abstraction', funct
         ->toMediaCollection('images', 's3_media');
 
     // Act: Get image info
-    /** @var \Mlbrgn\MediaLibraryExtensions\Tests\Models\Blog $model */
+    /** @var Blog $model */
     $info = $model->getBaseImageInfo($media);
 
     // Assert
