@@ -94,6 +94,11 @@
         "test:types": "vendor/bin/pest --type-coverage --min=80",
         "test:larastan": "vendor/bin/phpstan analyse || true",
         "test:pest": "vendor/bin/pest --exclude-group browser",
+        "test:prepare-browser": [
+            "Composer\\Config::disableProcessTimeout",
+            "node -e \"require.resolve('playwright')\" || npm ci",
+            "npx --no-install playwright install"
+        ],
         "test:ci-checks": [
             "@test:validate-composer",
             "@test:security-composer",
@@ -106,6 +111,7 @@
             "@test:pest"
         ],
         "test:ci": [
+            "@test:prepare-browser",
             "@test:ci-checks",
             "@test:ci-tests"
         ],
