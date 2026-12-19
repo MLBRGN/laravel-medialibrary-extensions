@@ -1,5 +1,7 @@
 # Laravel Media Library Extensions
 
+updated 2026-12-19
+
 This package adds functionality to the Media Library package by Spatie:
 
 - Providing a view to upload multiple media
