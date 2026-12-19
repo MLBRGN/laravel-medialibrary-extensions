@@ -3,6 +3,7 @@
 namespace Mlbrgn\MediaLibraryExtensions\Listeners;
 
 use Mlbrgn\MediaLibraryExtensions\Services\GlobalOrderService;
+use Mlbrgn\MediaLibraryExtensions\Services\MediaDimensionsService;
 use Mlbrgn\MediaLibraryExtensions\Services\OriginalMediaService;
 use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAddedEvent;
 
@@ -14,6 +15,10 @@ class MediaHasBeenAddedListener
     public function handle(MediaHasBeenAddedEvent $event): void
     {
         $media = $event->media;
+
+        if (str_starts_with($media->mime_type ?? '', 'image/')) {
+            app(MediaDimensionsService::class)->persist($media);
+        }
 
         $model = $media->model;
 

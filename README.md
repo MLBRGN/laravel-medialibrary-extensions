@@ -46,6 +46,33 @@ And publish the required assets (CSS, JS, and images)
 php artisan vendor:publish --provider="Mlbrgn\MediaLibraryExtensions\Providers\MediaLibraryExtensionsServiceProvider" --tag="medialibrary-extensions-assets"
 ```
 
+## Responsive image performance
+
+Responsive conversions use the original image's `width` and `height` custom properties,
+so generating URLs and srcsets does not read or decode the original. New image uploads
+persist these dimensions automatically. No database migration is required.
+
+After upgrading, backfill existing images once:
+
+```shell
+php artisan mle:backfill-media-dimensions
+```
+
+The command uses the configured Spatie media model, processes images in chunks, and
+preserves existing dimensions and other custom properties. It can safely be rerun;
+unreadable images are reported and cause a nonzero exit status. Until backfilled,
+legacy images are decoded at most once per request/job scope (including failed reads),
+without writing metadata during page rendering.
+
+Run the deterministic performance regression tests with:
+
+```shell
+vendor/bin/pest tests/Feature/MediaDimensionsTest.php --group=performance
+```
+
+These assert zero original-image reads for 100 metadata-backed registrations and
+one read for 100 legacy lookups, avoiding machine-dependent timing thresholds.
+
 ## Themes
 
 The provided themes are:

@@ -16,6 +16,7 @@ use Intervention\Image\Drivers\Imagick\Driver as ImagickDriver;
 use Intervention\Image\ImageManager;
 use Mlbrgn\MediaLibraryExtensions\Interfaces\HasMediaExtended;
 use Mlbrgn\MediaLibraryExtensions\Models\TemporaryUpload;
+use Mlbrgn\MediaLibraryExtensions\Services\MediaDimensionsService;
 use Mlbrgn\MediaLibraryExtensions\Services\TemporaryUploadPromoter;
 use Mlbrgn\MediaLibraryExtensions\Support\MediaUploadContext;
 use Spatie\Image\Enums\Fit;
@@ -519,25 +520,16 @@ trait InteractsWithMediaExtended
         string $aspectRatioName,
         Fit $fit
     ): void {
-        $path = $media->getPathRelativeToRoot();
-        $disk = $media->disk;
-
-        if (! Storage::disk($disk)->exists($path)) {
+        if (! is_finite($aspectRatio) || $aspectRatio <= 0) {
             return;
         }
 
-        // Get the original image dimensions
-        try {
-            $image = self::imageManager()->read(Storage::disk($disk)->readStream($path));
-            $originalWidth = $image->width();
-            $originalHeight = $image->height();
-        } catch (Throwable $e) {
+        $dimensions = app(MediaDimensionsService::class)->dimensions($media);
+        if ($dimensions === null) {
             return;
         }
 
-        if ($aspectRatio <= 0) {
-            return; // Invalid input
-        }
+        [$originalWidth, $originalHeight] = $dimensions;
 
         if (! $originalWidth || ! $originalHeight) {
             return; // getImageSize failed or empty image

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Mlbrgn\MediaLibraryExtensions\Authorization\DefaultMediaActionsAuthorizer;
+use Mlbrgn\MediaLibraryExtensions\Console\Commands\BackfillMediaDimensions;
 use Mlbrgn\MediaLibraryExtensions\Console\Commands\InstallMediaLibraryExtensions;
 use Mlbrgn\MediaLibraryExtensions\Console\Commands\RemoveExpiredTemporaryUploads;
 use Mlbrgn\MediaLibraryExtensions\Console\Commands\ResetMediaLibraryExtensions;
@@ -22,6 +23,7 @@ use Mlbrgn\MediaLibraryExtensions\Http\Middleware\MlbrgnClientTokenMiddleware;
 use Mlbrgn\MediaLibraryExtensions\Interfaces\MediaActionsAuthorizer;
 use Mlbrgn\MediaLibraryExtensions\Interfaces\YouTubeThumbnailDownloader;
 use Mlbrgn\MediaLibraryExtensions\Services\DefaultYouTubeThumbnailDownloader;
+use Mlbrgn\MediaLibraryExtensions\Services\MediaDimensionsService;
 use Mlbrgn\MediaLibraryExtensions\Support\MediaUploadContext;
 use Mlbrgn\MediaLibraryExtensions\Support\PackageInfrastructure;
 use Mlbrgn\MediaLibraryExtensions\View\Components\Audio;
@@ -95,6 +97,8 @@ class MediaLibraryExtensionsServiceProvider extends ServiceProvider
     {
         parent::register();
 
+        $this->app->scoped(MediaDimensionsService::class);
+
         $this->mergeConfigFrom(__DIR__.'/../../config/media-library-extensions.php', 'medialibrary-extensions');
 
         // Register package-specific event provider
@@ -145,6 +149,7 @@ class MediaLibraryExtensionsServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
 
             $this->commands([
+                BackfillMediaDimensions::class,
                 ResetMediaLibraryExtensions::class,
                 InstallMediaLibraryExtensions::class,
                 ToggleRepository::class,
