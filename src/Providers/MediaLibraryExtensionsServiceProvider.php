@@ -10,7 +10,6 @@ use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Mlbrgn\MediaLibraryExtensions\Authorization\DefaultMediaActionsAuthorizer;
 use Mlbrgn\MediaLibraryExtensions\Console\Commands\BackfillMediaDimensions;
@@ -125,11 +124,6 @@ class MediaLibraryExtensionsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-
-        if (! Schema::hasTable('media')) {
-            Log::warning('MediaLibraryExtensionsServiceProvider - ['.$this->packageName.'] The "media" table is missing. Did you run the Spatie Media Library migration?');
-        }
-
         // This tells Laravel where to find Blade view files (components are registered separately)
         $this->loadViewsFrom(__DIR__.'/../../resources/views', $this->namespace());
 
