@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.3](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.2...2.9.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* avoid media table query during provider boot ([301cf30](https://github.com/MLBRGN/laravel-medialibrary-extensions/commit/301cf303e5677bc6b6f4cb3e92ec0ce7ee977ab9))
+
 ## [2.9.2](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.1...2.9.2) (2026-12-19)
 
 
