@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.4](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.3...2.9.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* updated dependencies ([424a791](https://github.com/MLBRGN/laravel-medialibrary-extensions/commit/424a7913532b3759975fede7456aadb98fed148c))
+
 ## [2.9.3](https://github.com/MLBRGN/laravel-medialibrary-extensions/compare/2.9.2...2.9.3) (2026-12-20)
 
 
